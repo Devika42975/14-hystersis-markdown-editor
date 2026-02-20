@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Editor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="editor-container">
+        <!-- Top Navigation -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <span class="logo-icon">📝</span>
+                <h1>MarkEdit</h1>
+            </div>
+            <div class="navbar-center">
+                <input type="text" id="fileName" class="file-name-input" placeholder="Untitled Document" value="Untitled">
+            </div>
+            <div class="navbar-actions">
+                <button class="nav-btn" id="themeToggle" title="Toggle Theme">🌙</button>
+                <button class="nav-btn" id="downloadBtn" title="Download">⬇️</button>
+                <button class="nav-btn" id="clearBtn" title="Clear">🗑️</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="editor-wrapper">
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="toolbar-group">
+                    <span class="toolbar-label">Text</span>
+                    <button class="toolbar-btn" data-action="bold" title="Bold (Ctrl+B)">
+                        <strong>B</strong>
+                    </button>
+                    <button class="toolbar-btn" data-action="italic" title="Italic (Ctrl+I)">
+                        <em>I</em>
+                    </button>
+                    <button class="toolbar-btn" data-action="strikethrough" title="Strikethrough">
+                        <s>S</s>
+                    </button>
+                </div>
+
+                <div class="toolbar-separator"></div>
+
+                <div class="toolbar-group">
+                    <span class="toolbar-label">Lists</span>
+                    <button class="toolbar-btn" data-action="ul" title="Unordered List">
+                        • •
+                    </button>
+                    <button class="toolbar-btn" data-action="ol" title="Ordered List">
+                        1.
+                    </button>
+                    <button class="toolbar-btn" data-action="codeblock" title="Code Block">
+                        { }
+                    </button>
+                </div>
+
+                <div class="toolbar-separator"></div>
+
+                <div class="toolbar-group">
+                    <span class="toolbar-label">Headings</span>
+                    <button class="toolbar-btn" data-action="h1" title="Heading 1">H₁</button>
+                    <button class="toolbar-btn" data-action="h2" title="Heading 2">H₂</button>
+                    <button class="toolbar-btn" data-action="h3" title="Heading 3">H₃</button>
+                </div>
+
+                <div class="toolbar-separator"></div>
+
+                <div class="toolbar-group">
+                    <span class="toolbar-label">Elements</span>
+                    <button class="toolbar-btn" data-action="quote" title="Quote">
+                        "
+                    </button>
+                    <button class="toolbar-btn" data-action="link" title="Link">
+                        🔗
+                    </button>
+                    <button class="toolbar-btn" data-action="image" title="Image">
+                        🖼️
+                    </button>
+                    <button class="toolbar-btn" data-action="table" title="Table">
+                        ⊞
+                    </button>
+                </div>
+
+                <div class="toolbar-separator"></div>
+
+                <div class="toolbar-group">
+                    <span class="toolbar-label">View</span>
+                    <button class="toolbar-btn" id="splitViewBtn" title="Split View">
+                        ⊟
+                    </button>
+                    <button class="toolbar-btn" id="previewOnlyBtn" title="Preview Only">
+                        👁️
+                    </button>
+                </div>
+            </div>
+
+            <!-- Editor Area -->
+            <div class="editor-area">
+                <!-- Editor Panel -->
+                <div class="editor-panel active" id="editorPanel">
+                    <textarea 
+                        id="editor" 
+                        class="editor-textarea" 
+                        placeholder="# Welcome to MarkEdit&#10;&#10;## Start typing markdown...&#10;&#10;- This is a list item&#10;- Another item&#10;&#10;**Bold text** and *italic text*&#10;&#10;[Link](https://example.com)&#10;&#10;\`\`\`javascript&#10;// Code block&#10;console.log('Hello World');&#10;\`\`\`"></textarea>
+                </div>
+
+                <!-- Preview Panel -->
+                <div class="preview-panel" id="previewPanel">
+                    <div class="preview-content" id="preview"></div>
+                </div>
+            </div>
+
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <div class="status-item">
+                    <span class="status-label">Words:</span>
+                    <span class="status-value" id="wordCount">0</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Characters:</span>
+                    <span class="status-value" id="charCount">0</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Lines:</span>
+                    <span class="status-value" id="lineCount">0</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Read Time:</span>
+                    <span class="status-value" id="readTime">0 min</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Modal -->
+    <div class="modal" id="downloadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Download Document</h2>
+                <button class="modal-close" id="closeModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="download-option">
+                    <button class="download-format-btn" id="downloadMarkdown">
+                        <span class="format-icon">📄</span>
+                        <div>
+                            <h4>Markdown</h4>
+                            <p>.md file</p>
+                        </div>
+                    </button>
+                </div>
+                <div class="download-option">
+                    <button class="download-format-btn" id="downloadHTML">
+                        <span class="format-icon">🌐</span>
+                        <div>
+                            <h4>HTML</h4>
+                            <p>.html file</p>
+                        </div>
+                    </button>
+                </div>
+                <div class="download-option">
+                    <button class="download-format-btn" id="downloadPDF">
+                        <span class="format-icon">📕</span>
+                        <div>
+                            <h4>PDF</h4>
+                            <p>.pdf file</p>
+                        </div>
+                    </button>
+                </div>
+                <div class="download-option">
+                    <button class="download-format-btn" id="downloadJSON">
+                        <span class="format-icon">{}️</span>
+                        <div>
+                            <h4>JSON</h4>
+                            <p>.json file</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
